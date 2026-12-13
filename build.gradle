@@ -1,0 +1,15 @@
+subprojects {
+    apply plugin: 'java'
+
+    group = 'io.github.yuma_lam04.animalcrane'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}
