@@ -1,3 +1,16 @@
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = 'io.github.yuma_lam04.animalcrane.server.GameServer'
+}
+
 dependencies {
     implementation project(':common')
+}
+
+// Gradle 経由でも端末からの終了操作を受け取れるようにする。
+tasks.named('run') {
+    standardInput = System.in
 }

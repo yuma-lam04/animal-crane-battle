@@ -1,3 +1,22 @@
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = 'io.github.yuma_lam04.animalcrane.client.GameClient'
+}
+
+def jmeVersion = '3.8.1-stable'
+
 dependencies {
     implementation project(':common')
+
+    // 描画ライブラリとウィンドウの実行環境は client だけに追加する。
+    implementation "org.jmonkeyengine:jme3-core:${jmeVersion}"
+    runtimeOnly "org.jmonkeyengine:jme3-desktop:${jmeVersion}"
+    runtimeOnly "org.jmonkeyengine:jme3-lwjgl3:${jmeVersion}"
+
+    // 標準のアセット設定が起動時に登録するモデル・音声ローダー。
+    runtimeOnly "org.jmonkeyengine:jme3-plugins:${jmeVersion}"
+    runtimeOnly "org.jmonkeyengine:jme3-jogg:${jmeVersion}"
 }
