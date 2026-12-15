@@ -3,6 +3,10 @@ subprojects {
 
     group = 'io.github.yuma_lam04.animalcrane'
 
+    repositories {
+        mavenCentral()
+    }
+
     java {
         toolchain {
             languageVersion = JavaLanguageVersion.of(21)
@@ -11,5 +15,22 @@ subprojects {
 
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
+    }
+
+    // Windows でも Gradle が受け取る起動ログの文字コードを揃える。
+    tasks.withType(JavaExec).configureEach {
+        systemProperty 'stdout.encoding', 'UTF-8'
+        systemProperty 'stderr.encoding', 'UTF-8'
+    }
+
+    // 全モジュールのテストで同じバージョンの JUnit を使う。
+    dependencies {
+        testImplementation platform('org.junit:junit-bom:5.13.4')
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    tasks.named('test') {
+        useJUnitPlatform()
     }
 }
